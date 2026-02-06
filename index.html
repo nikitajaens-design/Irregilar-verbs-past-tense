@@ -1,0 +1,830 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular Past Tense Masterclass - Jaens Language Club</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --error: #ef4444;
+            --jaens-blue: #2563eb;
+            --jaens-green: #16a34a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            padding: 20px 0 40px 0;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: white;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .club-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-btn:hover, .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            font-size: 2.5rem;
+        }
+        
+        .verb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .verb-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .verb-card:hover {
+            transform: translateX(10px);
+        }
+        
+        .verb-forms {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .base { color: var(--dark); font-weight: 600; }
+        .past { color: var(--primary); font-weight: 700; }
+        .participle { color: var(--secondary); font-weight: 600; }
+        
+        .example {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .exercise-container {
+            margin-top: 30px;
+        }
+        
+        .question {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .question:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 200px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .check-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .check-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 600;
+        }
+        
+        .feedback.correct {
+            background: #d1fae5;
+            color: var(--success);
+            display: block;
+        }
+        
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: var(--error);
+            display: block;
+        }
+        
+        .story-text {
+            line-height: 2;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+        
+        .story-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 5px;
+            text-align: center;
+            border: none;
+            border-bottom: 3px solid var(--primary);
+            background: transparent;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .story-input:focus {
+            outline: none;
+            background: #e0e7ff;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .score-board {
+            background: linear-gradient(135deg, var(--jaens-blue), var(--jaens-green));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid white;
+            background: white;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .section { padding: 20px; }
+            .logo { width: 120px; height: 120px; }
+            .club-name { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">⏱️ 90:00</div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div style="width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: bold; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">JL</div>
+                <div class="club-name">JAENS LANGUAGE CLUB</div>
+            </div>
+            <h1>🎯 Irregular Past Tense Masterclass</h1>
+            <p class="subtitle">90-Minute Interactive Learning Experience</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('reference')">📚 Reference</button>
+            <button class="tab-btn" onclick="showSection('patterns')">🧩 Patterns</button>
+            <button class="tab-btn" onclick="showSection('story')">📖 Story</button>
+            <button class="tab-btn" onclick="showSection('errors')">❌ Error Fix</button>
+            <button class="tab-btn" onclick="showSection('speaking')">🗣️ Speaking</button>
+            <button class="tab-btn" onclick="showSection('tricky')">⚠️ Tricky Verbs</button>
+        </div>
+        
+        <!-- Reference Section -->
+        <div id="reference" class="section active">
+            <h2><span class="icon">📚</span> Essential Irregular Verbs</h2>
+            <div class="score-board">
+                <div>Study these carefully! You'll need them for the exercises.</div>
+            </div>
+            <div class="verb-grid" id="verbGrid"></div>
+        </div>
+        
+        <!-- Patterns Section -->
+        <div id="patterns" class="section">
+            <h2><span class="icon">🧩</span> Pattern Recognition Challenge</h2>
+            <p><strong>Instructions:</strong> Look at the verbs below. Can you group them by pattern? Type your answer in the format: "Pattern: verbs"</p>
+            
+            <div class="exercise-container">
+                <div class="question">
+                    <p><strong>Group 1:</strong> feel, keep, sleep, meet, feed, leave, deal</p>
+                    <div class="input-group">
+                        <input type="text" id="pattern1" placeholder="e.g., -eel → -elt: feel/felt, keep/kept...">
+                        <button class="check-btn" onclick="checkPattern(1, 'eel', ['feel/felt', 'keep/kept', 'sleep/slept', 'meet/met', 'feed/fed', 'leave/left', 'deal/dealt'])">Check</button>
+                    </div>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>Group 2:</strong> drink, ring, sink, swim, begin, stink, sing</p>
+                    <div class="input-group">
+                        <input type="text" id="pattern2" placeholder="e.g., -ink → -ank...">
+                        <button class="check-btn" onclick="checkPattern(2, 'ink', ['drink/drank', 'ring/rang', 'sink/sank', 'swim/swam', 'begin/began', 'stink/stank', 'sing/sang'])">Check</button>
+                    </div>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>Group 3:</strong> break, speak, steal, choose, freeze, wake</p>
+                    <div class="input-group">
+                        <input type="text" id="pattern3" placeholder="e.g., -eak → -oke...">
+                        <button class="check-btn" onclick="checkPattern(3, 'eak', ['break/broke', 'speak/spoke', 'steal/stole', 'choose/chose', 'freeze/froze', 'wake/woke'])">Check</button>
+                    </div>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Story Section -->
+        <div id="story" class="section">
+            <h2><span class="icon">📖</span> Story Completion: "Last Weekend"</h2>
+            <p><strong>Instructions:</strong> Fill in the blanks with the correct past tense form.</p>
+            
+            <div class="story-text">
+                Last weekend, I <input type="text" class="story-input" id="s1" placeholder="go"> to the beach with my friends. We <input type="text" class="story-input" id="s2" placeholder="drive"> there early in the morning. My friend Sarah <input type="text" class="story-input" id="s3" placeholder="bring"> some sandwiches, and Tom <input type="text" class="story-input" id="s4" placeholder="make"> a delicious fruit salad.<br><br>
+                
+                When we <input type="text" class="story-input" id="s5" placeholder="arrive">, the sun was shining brightly. We <input type="text" class="story-input" id="s6" placeholder="swim"> in the ocean for an hour, then we <input type="text" class="story-input" id="s7" placeholder="lie"> on the sand. Suddenly, it <input type="text" class="story-input" id="s8" placeholder="begin"> to rain! We <input type="text" class="story-input" id="s9" placeholder="run"> to our car, but we already <input type="text" class="story-input" id="s10" placeholder="get"> wet.<br><br>
+                
+                We <input type="text" class="story-input" id="s11" placeholder="decide"> to go to a café instead. I <input type="text" class="story-input" id="s12" placeholder="order"> hot chocolate, and it <input type="text" class="story-input" id="s13" placeholder="taste"> amazing. We <input type="text" class="story-input" id="s14" placeholder="spend"> three hours talking and laughing.<br><br>
+                
+                On the way home, we <input type="text" class="story-input" id="s15" placeholder="hear"> our favorite song on the radio, so we <input type="text" class="story-input" id="s16" placeholder="sing"> loudly. It <input type="text" class="story-input" id="s17" placeholder="be"> a perfect day despite the rain!
+            </div>
+            
+            <button class="check-btn" onclick="checkStory()" style="margin-top: 20px; width: 100%; padding: 15px; font-size: 1.2rem;">Check My Story</button>
+            <div class="feedback" id="storyFeedback" style="margin-top: 20px;"></div>
+        </div>
+        
+        <!-- Error Correction Section -->
+        <div id="errors" class="section">
+            <h2><span class="icon">❌</span> Error Correction Race</h2>
+            <p><strong>Instructions:</strong> Find and correct the mistakes in these sentences.</p>
+            
+            <div class="exercise-container" id="errorContainer"></div>
+            
+            <div class="score-board" style="margin-top: 30px;">
+                <div>Score</div>
+                <div class="score" id="errorScore">0/10</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="errorProgress"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Speaking Section -->
+        <div id="speaking" class="section">
+            <h2><span class="icon">🗣️</span> Interview Chain Activity</h2>
+            <div class="score-board">
+                <div>Speaking Practice</div>
+                <p style="margin-top: 10px; font-weight: 400;">Use these question starters for your interview chain!</p>
+            </div>
+            
+            <div class="verb-grid">
+                <div class="verb-card" style="border-left-color: var(--success);">
+                    <h3>🎯 Question Starters</h3>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>• What did you...?</li>
+                        <li>• Where did you...?</li>
+                        <li>• When did you...?</li>
+                        <li>• Who did you... with?</li>
+                        <li>• How did you...?</li>
+                    </ul>
+                </div>
+                
+                <div class="verb-card" style="border-left-color: var(--accent);">
+                    <h3>📋 Rules</h3>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>• Answer with 2+ irregular verbs</li>
+                        <li>• Ask the next student a question</li>
+                        <li>• Keep the chain going!</li>
+                        <li>• Be creative and detailed</li>
+                    </ul>
+                </div>
+                
+                <div class="verb-card" style="border-left-color: var(--secondary);">
+                    <h3>💡 Example</h3>
+                    <p style="margin-top: 10px; font-style: italic;">
+                        "What did you do last night?"<br><br>
+                        "I <strong>went</strong> to a restaurant and <strong>ate</strong> pizza. What did you do?"
+                    </p>
+                </div>
+                
+                <div class="verb-card" style="border-left-color: var(--primary);">
+                    <h3>🎲 Topic Ideas</h3>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>• Last weekend</li>
+                        <li>• Last vacation</li>
+                        <li>• Childhood memory</li>
+                        <li>• Last birthday</li>
+                        <li>• First day at work/school</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="check-btn" onclick="generateQuestion()" style="margin-top: 20px; width: 100%; padding: 15px; font-size: 1.2rem;">🎲 Generate Random Question</button>
+            <div id="randomQuestion" style="margin-top: 20px; padding: 20px; background: #f0f9ff; border-radius: 15px; text-align: center; font-size: 1.3rem; display: none;"></div>
+        </div>
+        
+        <!-- Tricky Verbs Section -->
+        <div id="tricky" class="section">
+            <h2><span class="icon">⚠️</span> Tricky Verbs Masterclass</h2>
+            <p>These verbs are often confused. Study them carefully!</p>
+            
+            <div class="verb-grid" style="margin-top: 30px;">
+                <div class="verb-card" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-left-color: var(--error);">
+                    <div class="verb-forms">
+                        <span class="base">Lie (down)</span>
+                        <span>→</span>
+                        <span class="past">Lay</span>
+                        <span>→</span>
+                        <span class="participle">Lain</span>
+                    </div>
+                    <p class="example">Meaning: To recline or rest<br>Example: She <strong>lay</strong> on the couch yesterday.</p>
+                </div>
+                
+                <div class="verb-card" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-left-color: var(--primary);">
+                    <div class="verb-forms">
+                        <span class="base">Lay (put)</span>
+                        <span>→</span>
+                        <span class="past">Laid</span>
+                        <span>→</span>
+                        <span class="participle">Laid</span>
+                    </div>
+                    <p class="example">Meaning: To put something down<br>Example: He <strong>laid</strong> the book on the table.</p>
+                </div>
+                
+                <div class="verb-card" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left-color: var(--accent);">
+                    <div class="verb-forms">
+                        <span class="base">Rise (up)</span>
+                        <span>→</span>
+                        <span class="past">Rose</span>
+                        <span>→</span>
+                        <span class="participle">Risen</span>
+                    </div>
+                    <p class="example">Meaning: To go up (no object)<br>Example: The sun <strong>rose</strong> at 6 AM.</p>
+                </div>
+                
+                <div class="verb-card" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-left-color: var(--success);">
+                    <div class="verb-forms">
+                        <span class="base">Raise (lift)</span>
+                        <span>→</span>
+                        <span class="past">Raised</span>
+                        <span>→</span>
+                        <span class="participle">Raised</span>
+                    </div>
+                    <p class="example">Meaning: To lift something up (needs object)<br>Example: She <strong>raised</strong> her hand.</p>
+                </div>
+                
+                <div class="verb-card" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); border-left-color: #9333ea;">
+                    <div class="verb-forms">
+                        <span class="base">Sit</span>
+                        <span>→</span>
+                        <span class="past">Sat</span>
+                        <span>→</span>
+                        <span class="participle">Sat</span>
+                    </div>
+                    <p class="example">Meaning: To be seated<br>Example: They <strong>sat</strong> on the chairs.</p>
+                </div>
+                
+                <div class="verb-card" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-left-color: var(--secondary);">
+                    <div class="verb-forms">
+                        <span class="base">Set</span>
+                        <span>→</span>
+                        <span class="past">Set</span>
+                        <span>→</span>
+                        <span class="participle">Set</span>
+                    </div>
+                    <p class="example">Meaning: To put/place something<br>Example: He <strong>set</strong> the phone down.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 15px; border-left: 5px solid var(--primary);">
+                <h3>🧠 Memory Trick</h3>
+                <p><strong>Lie vs Lay:</strong> <em>Lie</em> has an "i" - you do it to yourself (recline). <em>Lay</em> has an "a" - you do it to an <strong>A</strong>nother thing (put down).</p>
+                <p style="margin-top: 10px;"><strong>Rise vs Raise:</strong> <em>Rise</em> is intransitive (no object). <em>Raise</em> is transitive (needs object - you raise <em>something</em>).</p>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; border: 3px solid white;">JL</div>
+            <p>© 2026 Jaens Language Club - Empowering Your English Journey</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Making language learning fun and effective!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Timer functionality
+        let timeLeft = 90 * 60;
+        let timerInterval;
+        
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = `⏱️ ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Time\'s up! Great work today!');
+                }
+            }, 1000);
+        }
+        
+        startTimer();
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        const verbs = [
+            {base: 'be', past: 'was/were', participle: 'been', example: 'I was happy. They were tired.'},
+            {base: 'have', past: 'had', participle: 'had', example: 'She had a car.'},
+            {base: 'do', past: 'did', participle: 'done', example: 'We did our homework.'},
+            {base: 'go', past: 'went', participle: 'gone', example: 'They went to the park.'},
+            {base: 'make', past: 'made', participle: 'made', example: 'He made dinner.'},
+            {base: 'take', past: 'took', participle: 'taken', example: 'She took the bus.'},
+            {base: 'come', past: 'came', participle: 'come', example: 'We came early.'},
+            {base: 'see', past: 'saw', participle: 'seen', example: 'I saw a movie.'},
+            {base: 'know', past: 'knew', participle: 'known', example: 'They knew the answer.'},
+            {base: 'get', past: 'got', participle: 'got/gotten', example: 'He got a new job.'},
+            {base: 'give', past: 'gave', participle: 'given', example: 'She gave me a gift.'},
+            {base: 'find', past: 'found', participle: 'found', example: 'We found the keys.'},
+            {base: 'think', past: 'thought', participle: 'thought', example: 'I thought about it.'},
+            {base: 'tell', past: 'told', participle: 'told', example: 'He told a story.'},
+            {base: 'become', past: 'became', participle: 'become', example: 'She became a doctor.'},
+            {base: 'leave', past: 'left', participle: 'left', example: 'They left yesterday.'},
+            {base: 'feel', past: 'felt', participle: 'felt', example: 'I felt tired.'},
+            {base: 'put', past: 'put', participle: 'put', example: 'He put the book down.'},
+            {base: 'bring', past: 'brought', participle: 'brought', example: 'She brought snacks.'},
+            {base: 'begin', past: 'began', participle: 'begun', example: 'We began the class.'},
+            {base: 'keep', past: 'kept', participle: 'kept', example: 'They kept the secret.'},
+            {base: 'hold', past: 'held', participle: 'held', example: 'He held my hand.'},
+            {base: 'write', past: 'wrote', participle: 'written', example: 'She wrote a letter.'},
+            {base: 'stand', past: 'stood', participle: 'stood', example: 'We stood in line.'},
+            {base: 'hear', past: 'heard', participle: 'heard', example: 'I heard a noise.'},
+            {base: 'let', past: 'let', participle: 'let', example: 'They let me go.'},
+            {base: 'mean', past: 'meant', participle: 'meant', example: 'He meant well.'},
+            {base: 'set', past: 'set', participle: 'set', example: 'She set the table.'},
+            {base: 'meet', past: 'met', participle: 'met', example: 'We met last year.'},
+            {base: 'pay', past: 'paid', participle: 'paid', example: 'I paid the bill.'},
+            {base: 'sit', past: 'sat', participle: 'sat', example: 'They sat down.'},
+            {base: 'speak', past: 'spoke', participle: 'spoken', example: 'He spoke English.'},
+            {base: 'read', past: 'read', participle: 'read', example: 'I read that book.'},
+            {base: 'grow', past: 'grew', participle: 'grown', example: 'They grew vegetables.'},
+            {base: 'lose', past: 'lost', participle: 'lost', example: 'She lost her keys.'},
+            {base: 'fall', past: 'fell', participle: 'fallen', example: 'He fell down.'},
+            {base: 'send', past: 'sent', participle: 'sent', example: 'We sent an email.'},
+            {base: 'build', past: 'built', participle: 'built', example: 'They built a house.'},
+            {base: 'understand', past: 'understood', participle: 'understood', example: 'I understood the lesson.'},
+            {base: 'draw', past: 'drew', participle: 'drawn', example: 'She drew a picture.'},
+            {base: 'break', past: 'broke', participle: 'broken', example: 'He broke the window.'},
+            {base: 'spend', past: 'spent', participle: 'spent', example: 'We spent money.'},
+            {base: 'cut', past: 'cut', participle: 'cut', example: 'They cut the paper.'},
+            {base: 'rise', past: 'rose', participle: 'risen', example: 'The sun rose early.'},
+            {base: 'drive', past: 'drove', participle: 'driven', example: 'She drove to work.'},
+            {base: 'buy', past: 'bought', participle: 'bought', example: 'I bought groceries.'},
+            {base: 'wear', past: 'wore', participle: 'worn', example: 'He wore a jacket.'},
+            {base: 'choose', past: 'chose', participle: 'chosen', example: 'They chose the blue one.'}
+        ];
+        
+        const verbGrid = document.getElementById('verbGrid');
+        verbs.forEach(verb => {
+            const card = document.createElement('div');
+            card.className = 'verb-card';
+            card.innerHTML = `
+                <div class="verb-forms">
+                    <span class="base">${verb.base}</span>
+                    <span style="color: #999;">→</span>
+                    <span class="past">${verb.past}</span>
+                    <span style="color: #999;">→</span>
+                    <span class="participle">${verb.participle}</span>
+                </div>
+                <div class="example">"${verb.example}"</div>
+            `;
+            verbGrid.appendChild(card);
+        });
+        
+        function checkPattern(num, pattern, correctVerbs) {
+            const input = document.getElementById(`pattern${num}`).value.toLowerCase();
+            const feedback = document.getElementById(`feedback${num}`);
+            
+            const hasPattern = input.includes(pattern);
+            const hasVerbs = correctVerbs.some(v => input.includes(v.split('/')[0]));
+            
+            if (hasPattern && hasVerbs) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✅ Great job! You identified the pattern correctly!';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ Keep trying! Look for the vowel change pattern in: ${correctVerbs.slice(0, 3).join(', ')}...`;
+            }
+        }
+        
+        const storyAnswers = {
+            s1: 'went', s2: 'drove', s3: 'brought', s4: 'made', s5: 'arrived',
+            s6: 'swam', s7: 'lay', s8: 'began', s9: 'ran', s10: 'got',
+            s11: 'decided', s12: 'ordered', s13: 'tasted', s14: 'spent',
+            s15: 'heard', s16: 'sang', s17: 'was'
+        };
+        
+        function checkStory() {
+            let correct = 0;
+            let total = Object.keys(storyAnswers).length;
+            
+            for (let key in storyAnswers) {
+                const input = document.getElementById(key).value.toLowerCase().trim();
+                const inputEl = document.getElementById(key);
+                
+                if (input === storyAnswers[key]) {
+                    correct++;
+                    inputEl.style.background = '#d1fae5';
+                    inputEl.style.borderBottomColor = '#10b981';
+                } else {
+                    inputEl.style.background = '#fee2e2';
+                    inputEl.style.borderBottomColor = '#ef4444';
+                }
+            }
+            
+            const feedback = document.getElementById('storyFeedback');
+            if (correct === total) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `🎉 Perfect! You got all ${total} correct!`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `You got ${correct} out of ${total} correct. Keep trying!`;
+            }
+        }
+        
+        const errorQuestions = [
+            {sentence: 'She goed to the store yesterday.', error: 'goed', correct: 'went'},
+            {sentence: 'They didn\'t knew the answer.', error: 'knew', correct: 'know'},
+            {sentence: 'He has never eat sushi before.', error: 'eat', correct: 'eaten'},
+            {sentence: 'We buyed tickets for the concert.', error: 'buyed', correct: 'bought'},
+            {sentence: 'I seed that movie last week.', error: 'seed', correct: 'saw'},
+            {sentence: 'She has wrote three emails this morning.', error: 'wrote', correct: 'written'},
+            {sentence: 'They drived to the mountains.', error: 'drived', correct: 'drove'},
+            {sentence: 'He teached me how to play guitar.', error: 'teached', correct: 'taught'},
+            {sentence: 'We have never be to Paris.', error: 'be', correct: 'been'},
+            {sentence: 'She taked the bus to work.', error: 'taked', correct: 'took'}
+        ];
+        
+        let errorScore = 0;
+        const errorContainer = document.getElementById('errorContainer');
+        
+        errorQuestions.forEach((q, index) => {
+            const div = document.createElement('div');
+            div.className = 'question';
+            div.innerHTML = `
+                <p><strong>${index + 1}.</strong> ${q.sentence.replace(q.error, `<span style="color: var(--error); font-weight: bold; text-decoration: underline;">${q.error}</span>`)}</p>
+                <div class="input-group">
+                    <input type="text" id="error${index}" placeholder="Type the correction...">
+                    <button class="check-btn" onclick="checkError(${index}, '${q.correct}')">Check</button>
+                </div>
+                <div class="feedback" id="errorFeedback${index}"></div>
+            `;
+            errorContainer.appendChild(div);
+        });
+        
+        function checkError(index, correct) {
+            const input = document.getElementById(`error${index}`).value.toLowerCase().trim();
+            const feedback = document.getElementById(`errorFeedback${index}`);
+            
+            if (input === correct) {
+                if (!feedback.classList.contains('correct')) {
+                    errorScore++;
+                    updateErrorScore();
+                }
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✅ Correct!';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ The correct answer is: ${correct}`;
+            }
+        }
+        
+        function updateErrorScore() {
+            document.getElementById('errorScore').textContent = `${errorScore}/10`;
+            document.getElementById('errorProgress').style.width = `${errorScore * 10}%`;
+        }
+        
+        const questionStarters = [
+            'What did you do last weekend?',
+            'Where did you go last summer?',
+            'When did you last see your best friend?',
+            'Who did you speak to yesterday?',
+            'How did you get to school/work today?',
+            'What did you eat for breakfast?',
+            'Where did you go on your last vacation?',
+            'What did you watch on TV last night?',
+            'When did you start learning English?',
+            'What did you buy last week?'
+        ];
+        
+        function generateQuestion() {
+            const random = questionStarters[Math.floor(Math.random() * questionStarters.length)];
+            const div = document.getElementById('randomQuestion');
+            div.textContent = random;
+            div.style.display = 'block';
+            div.style.animation = 'fadeIn 0.5s';
+        }
+    </script>
+</body>
+</html>
